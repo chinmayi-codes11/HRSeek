@@ -1,0 +1,52 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+.venv312/
+.venv312_new/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Databases and employee records
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Vector databases and generated indexes
+chroma_db/
+**/chroma_db/
+
+# Logs
+*.log
+
+# Backups
+backups/
+*.bak
+*.backup
+
+# Large archives
+*.zip
+
+# macOS
+.DS_Store
+
+# IDE settings
+.vscode/
+.idea/
+
+# Test and coverage files
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local source backup snapshots
+*.before_*

@@ -1,0 +1,42 @@
+HRSeek v3 — START HERE (Mac + VS Code)
+======================================
+
+A .zip cannot be opened inside VS Code. Unzip it first:
+
+ 1. Double-click HRSeek_Complete_v3.zip in Finder  ->  a folder named "hrseek" appears.
+ 2. Open VS Code  ->  File > Open Folder...  ->  choose the "hrseek" folder  ->  Open.
+    (or double-click HRSeek.code-workspace inside the folder)
+ 3. Open the terminal in VS Code:  Ctrl + `   and paste these, one block at a time:
+
+    ---- one time setup (needs Python 3.10 / 3.11 / 3.12, NOT 3.13 / 3.14) ----
+    brew install python@3.11
+    python3.11 -m venv venv
+    source venv/bin/activate
+    pip install --upgrade pip
+    pip install -r requirements.txt
+    cp .env.example .env
+
+ 4. Open the file ".env" in VS Code and set:
+        SECRET_KEY=<any long random text>
+        BOOTSTRAP_HR_EMAIL=you@gmail.com      (needed: your old HR login is disabled)
+        BOOTSTRAP_HR_PASSWORD=YourPassword123
+        HR_SIGNUP_CODE=any-invite-code
+    (".env.example" is a hidden-style file: in Finder press Cmd+Shift+. to see it; it is visible inside VS Code)
+
+ 5. Build the search index (the database with your 1,470 employees is already included in backend/hrseek.db):
+        cd backend
+        python repair.py
+
+ 6. Start the backend (leave it running):
+        uvicorn main:app --port 8000
+
+ 7. Open a SECOND terminal (+ icon) and start the app:
+        cd ~/Downloads/hrseek      (wherever the folder is)
+        source venv/bin/activate
+        cd frontend
+        streamlit run app.py
+
+ 8. Browser: http://localhost:8501   -> log in with the HR email/password from .env
+    Check data: http://localhost:8000/api/health   (employees_in_database should be 1470)
+
+Shortcut: in VS Code press Cmd+Shift+P -> "Tasks: Run Task" -> run tasks 1, 2, 3, 4 in order.
